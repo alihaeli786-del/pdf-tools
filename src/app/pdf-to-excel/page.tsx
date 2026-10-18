@@ -78,6 +78,68 @@ const readPdfTextContent = async (
   return textContent;
 };
 
+const faqItems = [
+  {
+    "question": "How do I convert PDF to Excel online?",
+    "answer": "Upload one PDF with selectable text. Choose Single Sheet or Separate Sheets, then select Optimized for tables or Keep style and layout. Click Convert to Excel and download the XLSX workbook. Review the extracted cells against the PDF before using the data."
+  },
+  {
+    "question": "Which PDF to Excel conversion mode should I choose?",
+    "answer": "Choose Optimized for tables for rows and columns in a text-based PDF. Choose Keep style and layout when you also want to retain the approximate placement of text and supported table borders. Complex layouts can need corrections in either mode."
+  },
+  {
+    "question": "Can I convert a multipage PDF to one Excel sheet?",
+    "answer": "Yes. Select Single Sheet to put content from all PDF pages in an All Pages worksheet. Content follows page order, and headers or footers may repeat. The tool previews the first PDF page, while conversion processes all pages."
+  },
+  {
+    "question": "Can each PDF page become a separate Excel sheet?",
+    "answer": "Yes. Select Separate Sheets before converting. The workbook creates a Page 1, Page 2 and subsequent worksheet for each PDF page. This can make it easier to compare each sheet with its source page."
+  },
+  {
+    "question": "Can this tool convert a scanned PDF to Excel with OCR?",
+    "answer": "This version reads selectable text already present in the PDF and does not run OCR. A page containing only a scan or photograph has no text for the converter to extract. A scan that already has a readable text layer may work, depending on the quality and positioning of that layer."
+  },
+  {
+    "question": "Will the Excel file keep the original PDF formatting?",
+    "answer": "Keep style and layout attempts to retain text placement and supported table borders. A PDF and a spreadsheet organize content differently, so matching the original design exactly is not guaranteed. Review merged areas, reading order, column widths and wrapped text after downloading."
+  },
+  {
+    "question": "Does converting a PDF recreate Excel formulas?",
+    "answer": "The converter reads the text visible in the PDF. It does not recover original spreadsheet formulas or calculate new totals. Check amounts, dates, decimal separators and identifiers such as account numbers. You may need to set cell types and add formulas in your spreadsheet application."
+  },
+  {
+    "question": "What format does the PDF to Excel converter download?",
+    "answer": "The output is an XLSX workbook with the same base filename as the uploaded PDF. Open it in a spreadsheet application that supports XLSX. The converter does not export the older XLS format or a CSV file."
+  },
+  {
+    "question": "Can I convert a password-protected PDF?",
+    "answer": "This converter has no password-entry or decryption step. Use an unlocked copy that you are permitted to process. An encrypted, damaged or unsupported PDF may fail to open or convert."
+  },
+  {
+    "question": "Is this PDF to Excel converter free and browser-based?",
+    "answer": "The current converter is free to use without an account. PDF reading and XLSX creation run in your browser, one PDF at a time. The processing libraries load when needed, and larger or more complex PDFs can take longer depending on your device."
+  }
+];
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Toolijo PDF to Excel Converter",
+  url: "https://toolijo.com/pdf-to-excel",
+  description: "Convert a PDF document to Excel online for free. Extract selectable table text, choose one sheet or separate sheets, and download an editable XLSX workbook.",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  provider: { "@type": "Organization", name: "Toolijo", url: "https://toolijo.com" },
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question", name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 export default function PdfToExcelPage() {
   const inputRef =
     useRef<HTMLInputElement>(null);
@@ -2304,6 +2366,8 @@ export default function PdfToExcelPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       <section className="mx-auto max-w-[1500px] px-5 py-10">
 
         <div className="mx-auto max-w-3xl text-center">
@@ -2317,7 +2381,7 @@ export default function PdfToExcelPage() {
           </h1>
 
           <p className="mt-4 text-lg text-slate-600">
-            Convert tables and supported structured data from PDF files to editable Excel spreadsheets online for free. Create an XLSX workbook directly in your browser.
+            Convert a PDF document to Excel using its selectable text and table data. Choose a conversion mode, keep all pages in one sheet or create a sheet for each page, then download your editable XLSX workbook.
           </p>
         </div>
 
@@ -2678,27 +2742,88 @@ export default function PdfToExcelPage() {
           </div>
         )}
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="excel-steps">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to convert PDF to Excel online</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">Upload a PDF containing tables or structured data, choose the conversion mode, convert the document, then download the editable Excel workbook.</p>
+            <h2 id="excel-steps" className="text-3xl font-bold tracking-tight text-slate-950">How to convert PDF to Excel online</h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">Choose your PDF, set up the workbook and check the extracted data.</p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <h3 className="font-black text-slate-950">1. Upload your PDF</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Choose a PDF containing tables, invoices or other structured information.</p>
+              <h3 className="font-bold text-slate-950">1. Upload a text-based PDF</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">Browse for one PDF or drop it into the upload area. A preview of its first page appears with the document page count. Use a PDF with selectable text.</p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <h3 className="font-black text-slate-950">2. Choose a conversion mode</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Use Keep style and layout for mixed content or Optimized for tables for cleaner rows and columns.</p>
+              <h3 className="font-bold text-slate-950">2. Choose the conversion and sheet options</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">Select Optimized for tables or Keep style and layout. Use Single Sheet for all pages together, or Separate Sheets for one worksheet per PDF page.</p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <h3 className="font-black text-slate-950">3. Convert and download</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Convert the PDF and download the extracted data as an editable XLSX workbook.</p>
+              <h3 className="font-bold text-slate-950">3. Download and review your XLSX file</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">Click Convert to Excel, wait for conversion to finish and choose Download Excel. Open the workbook and compare its rows, columns and values with the source.</p>
             </div>
           </div>
         </section>
 
+        <section className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-2" aria-label="PDF tables and XLSX output">
+          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Convert PDF tables into Excel cells</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">Move selectable table text from a report, invoice or list into a workbook you can edit. Optimized for tables uses the positions of text in the PDF to group it into rows and columns.</p>
+            <p className="mt-4 text-base leading-7 text-slate-600">Clear, consistently aligned columns give the converter a better starting point. Merged headings, crowded columns and text that wraps across several lines may need manual cleanup.</p>
+          </div>
+          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Convert a PDF document to Excel</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">The download is an XLSX file, the current Excel workbook format. Edit its extracted cell text in a spreadsheet application that supports XLSX. The original PDF remains your reference.</p>
+            <p className="mt-4 text-base leading-7 text-slate-600">The converter reads the words and values stored on the pages. Original spreadsheet formulas are not available from the PDF, so add any calculations you need after checking the extracted data.</p>
+          </div>
+        </section>
+
+        <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm md:p-8" aria-labelledby="excel-modes">
+          <h2 id="excel-modes" className="text-2xl font-bold tracking-tight text-slate-950">Choose how your PDF becomes a spreadsheet</h2>
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 className="text-lg font-bold text-slate-950">Optimized for tables</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">Use this mode when rows and columns matter most. It groups supported table data into a spreadsheet structure so you can review and work with the cells.</p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 className="text-lg font-bold text-slate-950">Keep style and layout</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">Use this mode for a mixture of paragraphs and tables. It attempts to keep text near its original position and maps supported table borders to worksheet cells. Exact design preservation is not guaranteed.</p>
+            </div>
+          </div>
+          <p className="mt-5 text-sm leading-6 text-slate-600">For a document made mainly of paragraphs, <a href="/pdf-to-word" className="font-semibold text-blue-700 underline underline-offset-2">PDF to Word</a> offers a document format rather than a spreadsheet.</p>
+        </section>
+
+        <section className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-2" aria-label="Workbook sheet options">
+          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Convert a multipage PDF to a single sheet</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">Choose Single Sheet to bring all PDF pages into the All Pages worksheet in page order. This is useful when a table or list continues across several pages.</p>
+            <p className="mt-4 text-base leading-7 text-slate-600">Page headers and footers can repeat in the workbook. Check column alignment where the PDF layout changes, then remove repeated labels in your spreadsheet if needed.</p>
+          </div>
+          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Keep each PDF page in a separate sheet</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">Choose Separate Sheets to create a Page 1, Page 2 and subsequent worksheet for each source page. This keeps pages with different tables or layouts apart.</p>
+            <p className="mt-4 text-base leading-7 text-slate-600">Both sheet options process the complete PDF. The first-page preview helps identify your upload; it does not limit the download to that page.</p>
+          </div>
+        </section>
+
+        <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-blue-100 bg-blue-50 p-7" aria-labelledby="excel-review">
+          <h2 id="excel-review" className="text-2xl font-bold tracking-tight text-slate-950">Check the data before using your Excel file</h2>
+          <p className="mt-4 text-base leading-7 text-slate-600">Compare names, totals, dates, decimal separators and long identifiers with the original PDF. A value that looks like a number may still need the appropriate cell type or number format. Leading zeros can matter for product codes and account numbers.</p>
+          <p className="mt-4 text-base leading-7 text-slate-600">This version extracts existing selectable text and does not include OCR for image-only scans. Tables with unusual spacing, merged areas or complex reading order may require corrections. Work with one unlocked PDF at a time; conversion time depends on the document and your device.</p>
+        </section>
+
+        <section className="mx-auto mt-8 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="excel-faq">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 id="excel-faq" className="text-3xl font-bold tracking-tight text-slate-950">PDF to Excel FAQ</h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">Help with XLSX output, multipage PDFs and conversion results.</p>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {faqItems.map((item) => (
+              <div key={item.question} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <h3 className="text-base font-bold text-slate-950">{item.question}</h3>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </section>
     </main>
   );

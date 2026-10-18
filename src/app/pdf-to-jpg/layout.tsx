@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
-const seo = toolSeo["/pdf-to-jpg"];
+const seo = {
+  ...toolSeo["/pdf-to-jpg"],
+  title: "PDF to JPG Converter - Convert PDF Pages to Images",
+  description: "Convert PDF pages to JPG images online for free. Choose Standard, High or Maximum quality, download each JPG or save every page together in a ZIP.",
+};
 
 export const metadata: Metadata = {
   title: seo.title,

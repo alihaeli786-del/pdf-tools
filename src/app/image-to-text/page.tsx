@@ -224,40 +224,45 @@ export default function ImageToTextPage() {
 
   const faqItems = [
     {
-      question: "What image formats can I convert to text?",
-      answer:
-        "Toolijo currently supports JPG, PNG and WebP images up to 10 MB for image-to-text OCR.",
+      "question": "How do I copy text from an image?",
+      "answer": "Upload a JPG, PNG or WebP image with readable English writing, or paste an image from your clipboard. Click Extract Text, check the recognized words, then choose Copy or TXT. You can edit the result before saving it."
     },
     {
-      question: "Is the Image to Text converter free?",
-      answer:
-        "Yes. You can extract text from supported images for free without creating an account.",
+      "question": "Can I extract text from a screenshot?",
+      "answer": "Yes. Paste a screenshot from your clipboard with Ctrl + V, or upload it as a supported image file. OCR reads the English words shown in the screenshot. Zooming the source before taking a screenshot can help if the writing is very small."
     },
     {
-      question: "How accurate is the OCR?",
-      answer:
-        "Clear, high-resolution images with printed text usually produce the best results. Complex tables, decorative fonts, handwriting and low-quality images may require manual corrections.",
+      "question": "Which image formats and file sizes are supported?",
+      "answer": "You can process one JPG, JPEG, PNG or WebP image at a time, up to 10 MB. To extract words from a scanned page, provide an image of that page in one of these formats."
     },
     {
-      question: "Can I extract text from screenshots?",
-      answer:
-        "Yes. You can upload or paste screenshots and use OCR to recognize readable English text.",
+      "question": "Which language does this Image to Text tool recognize?",
+      "answer": "This tool is currently configured for English OCR. For text in one of the additional source languages available in Image Translator, use that tool and select the matching source language."
     },
     {
-      question: "Does Image to Text support handwriting?",
-      answer:
-        "The current OCR is optimized for printed text. Handwritten text may be recognized, but accuracy can vary significantly.",
+      "question": "Can I edit the recognized text before copying it?",
+      "answer": "Yes. The Extracted text box is editable. Correct misspelled words, punctuation, names and numbers there. Copy and TXT use the current contents of that box, including your changes."
     },
     {
-      question: "Which language is currently supported?",
-      answer:
-        "The current version is configured for English OCR.",
+      "question": "Does the output keep the original image layout?",
+      "answer": "The output is editable plain text. You can copy it or download a TXT file. It does not recreate the original page design, fonts or images. Review line breaks and reading order when the source contains columns or a table."
     },
     {
-      question: "Is my image uploaded to a Toolijo conversion server?",
-      answer:
-        "The OCR processing runs in your browser. The OCR engine may download the language data it needs for recognition, especially on the first use.",
+      "question": "Can it read handwritten text?",
+      "answer": "The current OCR is intended for clear printed English text. Handwriting, stylized lettering, blur and uneven lighting can reduce recognition quality. Check the output and correct any words the OCR misses."
     },
+    {
+      "question": "Why can the first OCR extraction take longer?",
+      "answer": "Your browser may need to download the OCR engine and English language data on first use. Recognition then runs on your device. Connection speed, device performance and the amount of writing in the image affect the time required."
+    },
+    {
+      "question": "Is this Image to Text converter free to use?",
+      "answer": "The current converter is free and does not require an account. Upload or paste a supported image, extract its English text and save the result with Copy or TXT."
+    },
+    {
+      "question": "How is Image to Text different from Image Translator?",
+      "answer": "Image to Text recognizes the original English words and gives you an editable text result. Image Translator adds a translation step after text extraction, using its available source languages and translation directions."
+    }
   ];
 
   const webAppSchema = {
@@ -268,7 +273,7 @@ export default function ImageToTextPage() {
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     description:
-      "Extract English text from JPG, PNG and WebP images online with browser-based OCR.",
+      "Extract English text from photos, screenshots, JPG, PNG and WebP images. Review the OCR result, copy the words or download them as a TXT file.",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -315,13 +320,13 @@ export default function ImageToTextPage() {
           </div>
 
           <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">
-            Image to Text Converter - Extract Text from Images Online Free
+            Image to Text Converter - Copy Text from Images
           </h1>
 
           <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
-            Extract text from JPG, PNG and WebP images online with OCR.
-            Upload, drag and drop, or paste an image and copy the recognized
-            text for free.
+            Copy English text from photos and screenshots with OCR. Upload
+            or paste a JPG, PNG or WebP image, review the recognized words,
+            then copy the result or download it as a TXT file.
           </p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-bold text-slate-600">
@@ -508,136 +513,136 @@ export default function ImageToTextPage() {
         </p>
       </section>
 
-      <section className="border-y border-slate-200 bg-white">
+      <section className="border-y border-slate-200 bg-white" aria-labelledby="image-to-text-steps">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="text-center">
-            <h2 className="text-3xl font-black tracking-tight text-slate-950">
-              How to Convert an Image to Text Online
+            <h2 id="image-to-text-steps" className="text-3xl font-black tracking-tight text-slate-950">
+              How to copy text from an image
             </h2>
-
             <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-slate-600">
-              Extract readable text from an image in three simple steps.
+              Turn a picture of English writing into words you can edit and save.
             </p>
           </div>
-
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">
-                1
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">
-                Upload or paste your image
-              </h3>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">1</span>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Add your image or screenshot</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Choose a JPG, PNG or WebP image, drag and drop it, or paste an
-                image directly from your clipboard.
+                Choose one JPG, PNG or WebP image up to 10 MB. You can also
+                drag it into the upload area or paste a copied screenshot.
               </p>
             </div>
-
             <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">
-                2
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">
-                Extract text with OCR
-              </h3>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">2</span>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Extract the English words</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Click Extract Text and Toolijo will use browser-based OCR to
-                recognize readable English text in the image.
+                Click Extract Text and wait for OCR to finish. Read the
+                editable result and check any names, numbers or missing letters.
               </p>
             </div>
-
             <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">
-                3
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">
-                Copy or download the result
-              </h3>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">3</span>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Copy the text or save a TXT file</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Review and edit the recognized text, copy it to your clipboard
-                or download it as a TXT file.
+                Make corrections in the Extracted text box. Use Copy to paste
+                the words elsewhere, or TXT to download your current text.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="copy-text-from-image">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-black tracking-tight text-slate-950">
-              Free image to text OCR for everyday tasks
+            <h2 id="copy-text-from-image" className="text-2xl font-black tracking-tight text-slate-950">
+              Copy text from photos and screenshots
             </h2>
-
             <p className="mt-4 text-base leading-7 text-slate-600">
-              Toolijo helps you turn printed text inside screenshots, scanned
-              pages, photos and simple documents into editable text without
-              retyping everything manually.
+              Use OCR to extract a paragraph, address, product label or other
+              printed English writing from a picture. The recognized words
+              appear in a text box so you can review them without retyping
+              the entire passage.
             </p>
-
             <p className="mt-4 text-base leading-7 text-slate-600">
-              Use it to extract paragraphs, addresses, phone numbers, notes,
-              product information and other readable text from supported image
-              files.
+              To copy text from a screenshot, capture the writing at a readable
+              size and paste the screenshot here. Keep the full lines
+              visible so the OCR can read the words in context.
             </p>
           </div>
-
           <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
             <h2 className="text-2xl font-black tracking-tight text-slate-950">
-              Browser-based OCR with editable results
+              Convert JPG, PNG or WebP to text
             </h2>
-
             <p className="mt-4 text-base leading-7 text-slate-600">
-              OCR processing runs in your browser, and the extracted result
-              stays editable so you can correct recognition mistakes before
-              copying or downloading it.
+              Upload a JPG or JPEG photo, a PNG screenshot, or a WebP image.
+              The same English OCR process reads each supported format and
+              gives you editable text. Work with one image at a time, up to 10 MB.
             </p>
-
             <p className="mt-4 text-base leading-7 text-slate-600">
-              Clear, high-resolution printed text usually gives the best
-              results. Complex tables, handwriting, decorative fonts and
-              low-quality images may need manual review.
+              The result is plain text that you can use in a message, notes
+              app or text editor. A downloaded TXT file contains the words
+              from the result box, including your corrections.
             </p>
           </div>
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-950">
-              JPG, PNG & WebP
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Extract text from common image formats up to 10 MB.
-            </p>
+            <h3 className="text-base font-bold text-slate-950">English OCR</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Recognize clear printed English words in supported image files.</p>
           </div>
-
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-950">
-              Paste screenshots
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Paste an image directly from your clipboard with Ctrl + V.
-            </p>
+            <h3 className="text-base font-bold text-slate-950">Screenshot text extraction</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Upload a screenshot or paste an image from your clipboard.</p>
           </div>
-
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-950">
-              Editable OCR text
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Correct the recognized text before copying or saving it.
-            </p>
+            <h3 className="text-base font-bold text-slate-950">Editable result</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Fix recognized words and line breaks before copying or saving.</p>
           </div>
-
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-950">
-              No account required
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Use the Image to Text converter without creating an account.
+            <h3 className="text-base font-bold text-slate-950">Free, without an account</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Extract your text and keep it with the Copy and TXT buttons.</p>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
+            <h2 className="text-2xl font-black tracking-tight text-slate-950">Get clearer English OCR results</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Keep the writing upright and in focus, with enough contrast
+              between letters and background. Blur, glare, handwriting and
+              decorative lettering can cause recognition errors. Check dates,
+              email addresses, names and numbers after extraction.
+            </p>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              If a picture has distracting edges, use <a href="/crop-image" className="font-semibold text-violet-700 underline underline-offset-4">Crop Image</a>
+              {' '}to save the area containing the writing, then upload that crop here.
             </p>
           </div>
+          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
+            <h2 className="text-2xl font-black tracking-tight text-slate-950">Copy and save plain text</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Review reading order and line breaks when an image contains
+              several columns or a table. OCR gives you text to edit; it does
+              not recreate the original fonts, pictures or page design.
+            </p>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Image preparation and text recognition run in your browser.
+              The OCR engine and English language data may need to download
+              on first use before recognition can begin.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 rounded-[28px] border border-violet-100 bg-violet-50 p-7">
+          <h2 className="text-2xl font-black tracking-tight text-slate-950">Need a translation as well?</h2>
+          <p className="mt-4 text-base leading-7 text-slate-600">
+            <a href="/image-translator" className="font-semibold text-violet-700 underline underline-offset-4">Image Translator</a>
+            {' '}extracts words in its supported source languages and lets you
+            translate the checked result. Choose Image to Text when you want
+            the original English words as editable text.
+          </p>
         </div>
       </section>
 
@@ -649,8 +654,8 @@ export default function ImageToTextPage() {
             </h2>
 
             <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-slate-600">
-              Common questions about extracting text from images with Toolijo
-              OCR.
+              Help with copying English words, supported image formats and
+              editable OCR results.
             </p>
           </div>
 

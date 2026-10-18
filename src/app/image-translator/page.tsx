@@ -340,47 +340,43 @@ export default function ImageTranslatorPage() {
   };
 
   const faqItems = [
-    {
-      question: "What is the Toolijo Image Translator?",
-      answer:
-        "Toolijo Image Translator extracts text from an image with OCR and translates the recognized text directly in your browser.",
-    },
-    {
-      question: "Which image formats are supported?",
-      answer:
-        "You can upload JPG, PNG and WebP images up to 10 MB.",
-    },
-    {
-      question: "Which languages are supported?",
-      answer:
-        "The current version supports English, Spanish, French, German and Simplified Chinese. Translation is available between English and each supported non-English language.",
-    },
-    {
-      question: "Can I translate text from screenshots?",
-      answer:
-        "Yes. You can upload or paste a screenshot, extract its text with OCR and then translate the recognized text.",
-    },
-    {
-      question: "Can I edit the extracted text before translating?",
-      answer:
-        "Yes. The OCR result is editable, so you can correct or change recognized text before starting the translation.",
-    },
-    {
-      question: "Is the Image Translator free?",
-      answer:
-        "Yes. You can use the Image Translator without creating an account.",
-    },
-    {
-      question: "Does the translation happen in my browser?",
-      answer:
-        "OCR and translation processing run in your browser. Required OCR language data and translation model files may be downloaded when a language is used for the first time.",
-    },
-    {
-      question: "Will names, email addresses and phone numbers be translated?",
-      answer:
-        "Toolijo is designed to preserve common business names, email addresses, phone numbers and web addresses while translating surrounding text.",
-    },
-  ];
+  {
+    "question": "How do I translate a photo to English?",
+    "answer": "Upload or paste a photo with Spanish, French, German or Simplified Chinese text. Choose that language under From and English under To. Click Extract Text, correct any OCR mistakes, then click Translate Text. The English result can be edited, copied or downloaded as a TXT file."
+  },
+  {
+    "question": "Which translation languages and directions are supported?",
+    "answer": "The supported languages are English, Spanish, French, German and Simplified Chinese. English can be translated into each of the other four languages, and each of those four can be translated into English. Direct translation between two non-English languages is not available in this version."
+  },
+  {
+    "question": "Does the result come as translated text or a translated image?",
+    "answer": "The result is editable translated text. You can copy the words or download a TXT file. The original picture is used as a source and preview; this tool does not replace the writing inside the picture or export a newly translated image."
+  },
+  {
+    "question": "Can I translate text from a screenshot?",
+    "answer": "Yes. Upload or paste a screenshot saved as JPG, PNG or WebP, choose its text language and extract the words. Review the OCR result before translating. Small text, missing letters or a crowded layout may require a clearer image or manual corrections."
+  },
+  {
+    "question": "What file formats and sizes can I use?",
+    "answer": "Upload one JPG, JPEG, PNG or WebP image at a time, up to 10 MB. To work with a photographed or scanned page, use a supported image file of that page. The output is text rather than a formatted document."
+  },
+  {
+    "question": "Can I correct the recognized words before translating?",
+    "answer": "Yes. The Extracted text box is editable. Check names, numbers, punctuation and any words the OCR has misread, then translate the corrected text. The Translated text box is also editable before copying or downloading."
+  },
+  {
+    "question": "Why can the first extraction or translation take longer?",
+    "answer": "OCR and translation are processed in your browser. The required OCR language data and translation model files need to be downloaded when a language or translation direction is first used. Download time depends on your connection, and processing time depends on your device and the amount of text."
+  },
+  {
+    "question": "Is the Image Translator free, and do I need an account?",
+    "answer": "The current tool is free to use without creating an account. Upload a supported image, extract the text and choose one of the available translation directions."
+  },
+  {
+    "question": "When should I use Image to Text instead?",
+    "answer": "Use Image to Text when you want to copy the original English words from a picture without translating them. Use Image Translator when you need the recognized words in another supported language. Image to Text is currently configured for English OCR."
+  }
+];
 
   const webAppSchema = {
     "@context": "https://schema.org",
@@ -390,7 +386,7 @@ export default function ImageTranslatorPage() {
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     description:
-      "Translate text in JPG, PNG and WebP images online with OCR. Extract image text and translate between English, Spanish, French, German and Simplified Chinese.",
+      "Translate photo and screenshot text between English and Spanish, French, German or Simplified Chinese. Review OCR results and copy or download the translation.",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -437,13 +433,14 @@ export default function ImageTranslatorPage() {
           </div>
 
           <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">
-            Image Translator - Translate Text in Images Online Free
+            Image Translator - Translate Text from Photos
           </h1>
 
           <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
-            Extract text from JPG, PNG and WebP images with OCR and translate
-            it between English, Spanish, French, German and Simplified Chinese.
-            Upload, drag and drop, or paste an image to get started.
+            Translate text from photos and screenshots with OCR. Choose the
+            image language, extract and correct the words, then translate
+            between English and Spanish, French, German or Simplified Chinese.
+            Copy the result or download it as a TXT file.
           </p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-bold text-slate-600">
@@ -819,135 +816,149 @@ export default function ImageTranslatorPage() {
         </p>
       </section>
 
-      <section className="border-y border-slate-200 bg-white">
+      <section className="border-y border-slate-200 bg-white" aria-labelledby="image-translation-steps">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="text-center">
-            <h2 className="text-3xl font-black tracking-tight text-slate-950">
-              How to Translate Text in an Image Online
+            <h2 id="image-translation-steps" className="text-3xl font-black tracking-tight text-slate-950">
+              How to translate text from a photo
             </h2>
-
             <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-slate-600">
-              Extract and translate readable text from an image in three simple
-              steps.
+              Read the words, check them, then create a translation you can copy.
             </p>
           </div>
-
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">
-                1
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">
-                Upload or paste your image
-              </h3>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">1</span>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Choose a clear photo or screenshot</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Choose a JPG, PNG or WebP image, drag and drop it, or paste an
-                image directly from your clipboard.
+                Upload a JPG, PNG or WebP image up to 10 MB, or paste a screenshot.
+                Keep the writing upright, in focus and fully visible.
               </p>
             </div>
-
             <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">
-                2
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">
-                Extract and review the text
-              </h3>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">2</span>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Select the source language and check OCR</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Select the language used in the image, extract the text with
-                OCR, and correct the editable result if needed.
+                Set From to the language in the image and click Extract Text.
+                Read the editable OCR result and correct names, numbers or
+                missing words before starting the translation.
               </p>
             </div>
-
             <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">
-                3
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">
-                Translate, copy or download
-              </h3>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-sm font-black text-white">3</span>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Translate and save the words</h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Choose the target language, translate the extracted text, then
-                copy the result or download it as a TXT file.
+                Choose an available To language and click Translate Text.
+                Review or edit the translated words, then use Copy or TXT
+                to keep the result.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="photo-to-english">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-black tracking-tight text-slate-950">
-              Free online image translator with OCR
+            <h2 id="photo-to-english" className="text-2xl font-black tracking-tight text-slate-950">
+              Translate a photo to English
             </h2>
-
             <p className="mt-4 text-base leading-7 text-slate-600">
-              Toolijo combines OCR and text translation so you can translate
-              readable text from screenshots, photos and simple document
-              images without retyping everything manually.
+              Read Spanish, French, German or Simplified Chinese text in a
+              photo without typing it out. Select the original language under
+              From and English under To, extract the words, then translate
+              the checked text.
             </p>
-
             <p className="mt-4 text-base leading-7 text-slate-600">
-              The current version supports English, Spanish, French, German and
-              Simplified Chinese, with translation between English and each
-              supported non-English language.
+              The English result is text you can edit, copy into a message or
+              save as a TXT file. The picture stays as your source preview;
+              its design and lettering are not rewritten.
             </p>
           </div>
-
           <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
             <h2 className="text-2xl font-black tracking-tight text-slate-950">
-              Browser-based OCR and translation
+              Supported translation directions
             </h2>
-
             <p className="mt-4 text-base leading-7 text-slate-600">
-              OCR and translation processing run in your browser. Required
-              language data and translation model files may be downloaded when
-              you use a language for the first time.
+              English is part of every available language pair. Choose one
+              of these directions in the From and To menus.
             </p>
-
-            <p className="mt-4 text-base leading-7 text-slate-600">
-              The extracted and translated text stays editable. Clear,
-              high-resolution printed text usually gives the best OCR results,
-              while handwriting and low-quality images may need manual review.
-            </p>
+            <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-sm leading-6">
+                <caption className="sr-only">Available source and target languages</caption>
+                <thead className="bg-slate-50 text-slate-900">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-bold">From</th>
+                    <th scope="col" className="px-4 py-3 font-bold">To</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-600">
+                  <tr>
+                    <td className="px-4 py-3 align-top">English</td>
+                    <td className="px-4 py-3">Spanish, French, German or Simplified Chinese</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 align-top">Spanish, French, German or Simplified Chinese</td>
+                    <td className="px-4 py-3 align-top">English</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-950">
-              JPG, PNG & WebP
-            </h3>
+            <h3 className="text-base font-bold text-slate-950">Photos and screenshots</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Translate readable text from common image formats up to 10 MB.
+              Work with readable text in JPG, PNG and WebP images, one file at a time.
             </p>
           </div>
-
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-950">
-              5 supported languages
-            </h3>
+            <h3 className="text-base font-bold text-slate-950">Editable text output</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Use English, Spanish, French, German and Simplified Chinese.
+              Correct the original words before translation and edit the translated result.
             </p>
           </div>
-
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-950">
-              Editable before translation
-            </h3>
+            <h3 className="text-base font-bold text-slate-950">Copy or download TXT</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Review and correct OCR text before sending it for translation.
+              Keep the extracted words and their translation as separate plain-text results.
             </p>
           </div>
-
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-base font-bold text-slate-950">
-              No account required
-            </h3>
+            <h3 className="text-base font-bold text-slate-950">Browser processing</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Use the Image Translator without creating an account.
+              Language data and translation models download when needed, then process text in your browser.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
+            <h2 className="text-2xl font-black tracking-tight text-slate-950">Get clearer image text before translating</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Use a focused image with clear printed letters. Check small text,
+              names, dates and numbers after extraction. Handwriting, glare,
+              decorative fonts and complex page layouts can produce mistakes
+              that need manual correction.
+            </p>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              <a href="/crop-image" className="font-semibold text-violet-700 underline underline-offset-4">Crop Image</a> lets you save just the area with the writing.
+              Upload the saved crop here to extract and translate that text.
+            </p>
+          </div>
+          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
+            <h2 className="text-2xl font-black tracking-tight text-slate-950">Image Translator or Image to Text?</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Choose Image Translator when you need the words in another
+              supported language. It first extracts the source text, lets
+              you review it and then creates the translation.
+            </p>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              <a href="/image-to-text" className="font-semibold text-violet-700 underline underline-offset-4">Image to Text converter</a> copies the original English writing from a picture.
+              That tool is currently configured for English OCR and gives you
+              the recognized words without a translation step.
             </p>
           </div>
         </div>
@@ -961,8 +972,8 @@ export default function ImageTranslatorPage() {
             </h2>
 
             <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-slate-600">
-              Common questions about extracting and translating text from
-              images with Toolijo.
+              Answers about photo translation, supported languages and
+              editable text results.
             </p>
           </div>
           <div className="mt-8 space-y-4">

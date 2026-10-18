@@ -2,7 +2,11 @@
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
-const seo = toolSeo["/image-translator"];
+const seo = {
+  ...toolSeo["/image-translator"],
+  title: "Image Translator - Translate Text from Photos",
+  description: "Translate photo and screenshot text between English and Spanish, French, German or Simplified Chinese. Review OCR results and copy or download the translation.",
+};
 
 export const metadata: Metadata = {
   title: seo.title,

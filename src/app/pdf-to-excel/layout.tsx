@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
-const seo = toolSeo["/pdf-to-excel"];
+const seo = {
+  ...toolSeo["/pdf-to-excel"],
+  title: "PDF to Excel Converter - PDF to XLSX Online",
+  description: "Convert a PDF document to Excel online for free. Extract selectable table text, choose one sheet or separate sheets, and download an editable XLSX workbook.",
+};
 
 export const metadata: Metadata = {
   title: seo.title,

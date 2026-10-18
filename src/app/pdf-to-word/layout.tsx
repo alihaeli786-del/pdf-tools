@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
-const seo = toolSeo["/pdf-to-word"];
+const seo = {
+  ...toolSeo["/pdf-to-word"],
+  title: "PDF to Word Converter - Convert PDF to DOCX Online",
+  description: "Convert text-based PDF files to editable Word documents online for free. Choose a conversion mode, preview your PDF and download a DOCX file.",
+};
 
 export const metadata: Metadata = {
   title: seo.title,
