@@ -248,9 +248,9 @@ export default function PdfMetadataPage() {
   const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "Toolijo PDF Metadata Editor",
+    name: "Toolijo PDF Metadata Viewer and Editor",
     url: "https://toolijo.com/pdf-metadata",
-    description: "View and edit PDF metadata online for free. Change title, author, subject, keywords, creator and producer, then download your updated PDF.",
+    description: "View PDF metadata with a free PDF metadata viewer. Use the PDF metadata editor to update title, author, subject and keywords, then download your PDF.",
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,
@@ -277,11 +277,11 @@ export default function PdfMetadataPage() {
           </div>
 
           <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-            PDF Metadata Editor - View &amp; Edit PDF Properties
+            PDF Metadata – Free Viewer and Editor
           </h1>
 
           <p className="mt-4 text-lg text-slate-600">
-            View PDF metadata and edit six document properties in your browser. Check the title, author, subject, keywords, creator and producer, then save a new PDF with your changes. Available creation and modification dates are shown for reference.
+            Check PDF metadata with Toolijo&apos;s free PDF metadata viewer, then use the PDF metadata editor to update the title, author, subject, keywords, creator or producer. Save a new PDF with your changes while the original file remains unchanged.
           </p>
         </div>
 
@@ -625,7 +625,7 @@ export default function PdfMetadataPage() {
 
         <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="metadata-steps">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 id="metadata-steps" className="text-3xl font-bold tracking-tight text-slate-950">How to edit PDF metadata online</h2>
+            <h2 id="metadata-steps" className="text-3xl font-bold tracking-tight text-slate-950">How to View and Edit PDF Metadata</h2>
             <p className="mt-3 text-base leading-7 text-slate-600">Review the document properties, update the fields you need and save a separate PDF.</p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -646,12 +646,12 @@ export default function PdfMetadataPage() {
 
         <section className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-2" aria-label="Viewing and editing PDF information">
           <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-950">View PDF metadata before making changes</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Use the PDF Metadata Viewer Before Editing</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Use the editor as a PDF metadata viewer to check the document information stored in your file. You do not need to save a new PDF just to read the displayed values.</p>
             <p className="mt-4 text-base leading-7 text-slate-600">Some PDFs have empty properties, even when the pages contain text. The title inside the document can also differ from its filename. Missing or unreadable dates are shown as Not available.</p>
           </div>
           <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Change PDF title, author and keywords</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Update Fields With the PDF Metadata Editor</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Give a report a descriptive title, correct the author or add a short subject. Keywords can help describe the document within software that reads those properties; enter them as a comma-separated list.</p>
             <p className="mt-4 text-base leading-7 text-slate-600">These fields describe the PDF. To change words or objects printed on a page, open <a href="/edit-pdf" className="font-semibold text-blue-700 underline underline-offset-2">Edit PDF</a>.</p>
           </div>

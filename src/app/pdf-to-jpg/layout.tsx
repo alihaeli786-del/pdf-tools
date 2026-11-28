@@ -3,21 +3,21 @@ import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
 const seo = {
-  ...toolSeo["/pdf-to-jpg"],
-  title: "PDF to JPG Converter - Convert PDF Pages to Images",
-  description: "Convert PDF pages to JPG images online for free. Choose Standard, High or Maximum quality, download each JPG or save every page together in a ZIP.",
+  ...toolSeo["/pdf-format-to-jpg"],
+  title: "PDF Format to JPG – PDF to JPG",
+  description: "Convert PDF to JPG online for free. Change PDF format to JPG in your browser, choose image quality, and download each page as an image.",
 };
 
 export const metadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
-    canonical: "/pdf-to-jpg",
+    canonical: "/pdf-format-to-jpg",
   },
   openGraph: {
     title: seo.title,
     description: seo.description,
-    url: "https://toolijo.com/pdf-to-jpg",
+    url: "https://toolijo.com/pdf-format-to-jpg",
     type: "website",
   },
   twitter: {
@@ -31,7 +31,7 @@ export default function PdfToJpgLayout({ children }: { children: React.ReactNode
   return (
     <>
       {children}
-      <RelatedTools currentHref="/pdf-to-jpg" />
+      <RelatedTools currentHref="/pdf-format-to-jpg" />
     </>
   );
 }

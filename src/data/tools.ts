@@ -62,7 +62,7 @@ export const tools: ToolItem[] = [
   {
     title: "PDF to JPG",
     description: "Convert PDF pages into high-quality JPG images.",
-    href: "/pdf-to-jpg",
+    href: "/pdf-format-to-jpg",
     icon: "\uD83D\uDDBC\uFE0F",
     category: "pdf",
     subcategory: "convert",
@@ -156,7 +156,7 @@ export const tools: ToolItem[] = [
   {
     title: "PDF to Word",
     description: "Convert PDF documents into editable Word files.",
-    href: "/pdf-to-word",
+    href: "/converting-pdf-to-word",
     icon: "\uD83D\uDCDD",
     category: "pdf",
     subcategory: "convert",
@@ -176,7 +176,7 @@ export const tools: ToolItem[] = [
   {
     title: "PDF to Excel",
     description: "Convert PDF content and tables into Excel spreadsheets.",
-    href: "/pdf-to-excel",
+    href: "/convert-pdf-to-excel",
     icon: "\uD83D\uDCCA",
     category: "pdf",
     subcategory: "convert",
@@ -242,7 +242,7 @@ export const tools: ToolItem[] = [
   {
     title: "Image to Text",
     description: "Extract text from JPG, PNG and WebP images with OCR.",
-    href: "/image-to-text",
+    href: "/extract-text-from-image",
     icon: "\uD83D\uDD24",
     category: "image",
     subcategory: "image",
@@ -252,7 +252,7 @@ export const tools: ToolItem[] = [
   {
     title: "Image Translator",
     description: "Extract and translate text from JPG, PNG and WebP images.",
-    href: "/image-translator",
+    href: "/translate-image",
     icon: "\uD83C\uDF10",
     category: "image",
     subcategory: "image",

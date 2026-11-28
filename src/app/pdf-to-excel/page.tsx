@@ -2788,7 +2788,7 @@ export default function PdfToExcelPage() {
               <p className="mt-3 text-sm leading-6 text-slate-600">Use this mode for a mixture of paragraphs and tables. It attempts to keep text near its original position and maps supported table borders to worksheet cells. Exact design preservation is not guaranteed.</p>
             </div>
           </div>
-          <p className="mt-5 text-sm leading-6 text-slate-600">For a document made mainly of paragraphs, <a href="/pdf-to-word" className="font-semibold text-blue-700 underline underline-offset-2">PDF to Word</a> offers a document format rather than a spreadsheet.</p>
+          <p className="mt-5 text-sm leading-6 text-slate-600">For a document made mainly of paragraphs, <a href="/converting-pdf-to-word" className="font-semibold text-blue-700 underline underline-offset-2">PDF to Word</a> offers a document format rather than a spreadsheet.</p>
         </section>
 
         <section className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-2" aria-label="Workbook sheet options">

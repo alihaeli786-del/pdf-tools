@@ -4,8 +4,8 @@ import RelatedTools from "@/components/RelatedTools";
 
 const seo = {
   ...toolSeo["/crop-pdf"],
-  title: "Crop PDF Online - Trim PDF Pages Free",
-  description: "Crop PDF pages online for free. Auto-trim white margins with padding, crop individual pages or page ranges, preview changes and download your PDF.",
+  title: "Crop PDF – Free PDF Cropper",
+  description: "Crop PDF pages online with a free PDF cropper. Trim white margins, crop individual pages or ranges, preview changes and download your updated PDF.",
 };
 
 export const metadata: Metadata = {

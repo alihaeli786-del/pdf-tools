@@ -25,50 +25,38 @@ type ConvertedPage = {
 
 const faqItems = [
   {
-    "question": "How do I convert PDF to JPG online?",
-    "answer": "Choose one PDF, select Standard, High or Maximum quality and click Convert PDF to JPG. When every page is ready, download a single JPG from its page card or choose Download All ZIP to save all converted pages together."
+    "question": "How can I convert PDF to JPG for free?",
+    "answer": "Open Toolijo, select your document, choose Standard, High or Maximum quality, and click Convert PDF to JPG. When processing finishes, download one page or all images in a ZIP file. The tool is free to use and does not require an account."
   },
   {
-    "question": "Does the converter turn every PDF page into a JPG?",
-    "answer": "Yes. The converter processes every page in order and creates one JPG file per page. A two-page PDF creates two images, and the ZIP contains the same set of numbered JPG files."
+    "question": "Can I convert every page of a PDF into JPG images?",
+    "answer": "Yes. Toolijo processes the document in page order and creates one JPG image for each page. You can save a particular page on its own or download the complete numbered set in one ZIP file. The original document remains unchanged."
   },
   {
-    "question": "Can I convert a scanned PDF to JPG?",
-    "answer": "Yes. This tool renders the visible page, so a scanned page can be converted without OCR. The result is a JPG image; words in that image are not converted into editable or searchable text."
+    "question": "Do I need to install software?",
+    "answer": "No. The converter works in a supported web browser, so there is no desktop program or browser extension to install. Open the page, select the document, choose a quality setting and start the conversion from the same screen."
   },
   {
-    "question": "What do Standard, High and Maximum quality change?",
-    "answer": "The settings change the render scale and JPEG quality. Standard creates smaller dimensions, High is the recommended balance and Maximum creates the largest dimensions. Actual pixel size depends on the dimensions of each PDF page."
+    "question": "Will converting a PDF affect image quality?",
+    "answer": "The selected setting controls the balance between detail and file size. Standard favors smaller files, High provides a practical balance, and Maximum renders more detail with larger output. No setting can restore detail that is missing from the source document."
   },
   {
-    "question": "Can I download one page instead of the complete PDF?",
-    "answer": "Yes. After conversion, each page card has its own JPG button. You can download only the page you need, or use Download All ZIP for every converted page."
+    "question": "Can I download JPG images individually?",
+    "answer": "Yes. Every converted page appears on its own result card with a JPG download button. Save only the pages you need, or choose Download All ZIP to keep the complete page set without downloading each image separately."
   },
   {
-    "question": "Are JPG and JPEG the same output format here?",
-    "answer": "JPG and JPEG refer to the same image format. This converter saves each result with the .jpg filename extension and uses JPEG image encoding."
+    "question": "Can I use a PDF for JPG conversion without uploading it to a server?",
+    "answer": "Yes. Toolijo performs the current conversion in your browser rather than sending the document to a conversion server. The browser still needs to load the page resources, and you should use a trusted, updated device and browser when handling sensitive documents."
   },
   {
-    "question": "What happens to transparent areas in a PDF page?",
-    "answer": "Each PDF page is rendered onto a white background before JPG encoding. JPG does not support transparency, so transparent page areas appear white in the downloaded image."
-  },
-  {
-    "question": "Is there a fixed PDF file size or page limit?",
-    "answer": "This version does not set a coded file-size or page-count limit. Large documents and Maximum quality need more browser memory and processing time, so the practical limit depends on your device and browser."
-  },
-  {
-    "question": "Can it open a password-protected PDF?",
-    "answer": "There is no password-entry or decryption step in this converter. Use an unlocked PDF that you are permitted to process. Encrypted, damaged or unsupported documents can fail to open."
-  },
-  {
-    "question": "Is this PDF to JPG converter free and browser-based?",
-    "answer": "The current converter is free to use without an account. PDF rendering, JPG creation and ZIP packaging run in your browser, and the tool does not send the document to a conversion server."
+    "question": "Can scanned PDF pages be converted into JPG images?",
+    "answer": "Yes. A scanned page can be rendered as a JPG because the converter preserves what is visibly shown on the page. It does not run OCR, so writing remains part of the image and does not become editable or searchable text."
   }
 ];
 const webAppSchema = {
   "@context": "https://schema.org", "@type": "WebApplication",
-  name: "Toolijo PDF to JPG Converter", url: "https://toolijo.com/pdf-to-jpg",
-  description: "Convert PDF pages to JPG images online for free. Choose Standard, High or Maximum quality, download each JPG or save every page together in a ZIP.", applicationCategory: "UtilitiesApplication",
+  name: "Toolijo PDF Format to JPG Converter", url: "https://toolijo.com/pdf-format-to-jpg",
+  description: "Convert PDF to JPG online for free. Change PDF format to JPG in your browser, choose image quality, and download each page as an image.", applicationCategory: "UtilitiesApplication",
   operatingSystem: "Any", isAccessibleForFree: true,
   provider: { "@type": "Organization", name: "Toolijo", url: "https://toolijo.com" },
 };
@@ -325,11 +313,11 @@ export default function PdfToJpgPage() {
             </div>
 
             <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
-              PDF to JPG Converter - Convert PDF Pages to Images
+              PDF Format to JPG – PDF to JPG
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-              Convert every PDF page to a JPG image online for free. Choose Standard, High or Maximum quality, then download one JPG or all pages in a ZIP.
+              Toolijo lets you change PDF format to JPG directly in your browser. Select a document, choose a quality setting, and convert PDF to JPG without creating an account. Each page becomes a separate image that you can download alone or with the full set in a ZIP file.
             </p>
           </div>
         </div>
@@ -563,10 +551,10 @@ export default function PdfToJpgPage() {
                 className="text-blue-600"
               />
               <p className="mt-3 text-sm font-bold text-slate-900">
-                Private conversion
+                Browser processing
               </p>
               <p className="mt-1 text-xs leading-5 text-slate-500">
-                Processing happens directly in your browser.
+                Conversion happens locally on your device.
               </p>
             </div>
           </div>
@@ -621,7 +609,7 @@ export default function PdfToJpgPage() {
                   <div className="flex h-[360px] items-center justify-center bg-slate-100 p-5">
                     <img
                       src={page.url}
-                      alt={`PDF page ${page.pageNumber}`}
+                      alt={page.pageNumber === 1 ? "PDF format to JPG conversion preview" : `Converted JPG preview for PDF page ${page.pageNumber}`}
                       className="max-h-full max-w-full object-contain shadow-md"
                     />
                   </div>
@@ -666,7 +654,7 @@ export default function PdfToJpgPage() {
         <div className="mx-auto mt-14 max-w-3xl rounded-2xl border border-slate-200 bg-white px-6 py-5 text-center shadow-sm">
           <div className="flex items-center justify-center gap-2 text-sm font-bold text-slate-900">
             <ShieldCheck size={18} className="text-emerald-600" />
-            Private & secure
+            Processed in your browser
           </div>
 
           <p className="mx-auto mt-2 max-w-xl text-xs leading-5 text-slate-500">
@@ -677,77 +665,76 @@ export default function PdfToJpgPage() {
 
         <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to convert PDF to JPG online</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">Upload a PDF, choose the image quality, convert each page to JPG, then download individual images or all pages together in a ZIP file.</p>
+            <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to Convert PDF to JPG Online</h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">You can convert PDF to JPG in three steps. The converter keeps the process on one page and gives you a separate image for every document page.</p>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <h3 className="font-black text-slate-950">1. Upload your PDF</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Choose a PDF file and open it in the converter directly in your browser.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <h3 className="font-black text-slate-950">2. Choose image quality</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Select Standard, High or Maximum quality depending on the balance you want between image detail and file size.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <h3 className="font-black text-slate-950">3. Download the JPG images</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Download converted pages one by one or save all JPG images together in a ZIP file.</p>
-            </div>
-          </div>
+          <ol className="mt-8 grid gap-5 md:grid-cols-3">
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 className="font-black text-slate-950">1. Select and upload a PDF</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Choose the document from your device. Toolijo reads it locally in the browser and displays the available conversion controls.</p>
+            </li>
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 className="font-black text-slate-950">2. Choose the JPG quality</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Select Standard for smaller files, High for a balanced result, or Maximum when visible page detail matters most.</p>
+            </li>
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 className="font-black text-slate-950">3. Convert and download</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Click Convert PDF to JPG, then download an individual page or save all converted images together in a ZIP file.</p>
+            </li>
+          </ol>
         </section>
 
-        <section className="mx-auto mt-8 max-w-6xl grid gap-6 md:grid-cols-2">
-          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Convert every PDF page to JPG</h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">Each PDF page is converted into a separate JPG image, making it easy to reuse pages in presentations, websites or other projects.</p>
-          </div>
-          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Private browser-based conversion</h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">Your PDF is processed locally in your browser and does not need to be uploaded to a remote conversion server.</p>
-          </div>
+        <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm" aria-labelledby="jpg-benefits">
+          <h2 id="jpg-benefits" className="text-2xl font-black tracking-[-0.02em] text-slate-950">Why Use Toolijo for PDF Format to JPG Conversion?</h2>
+          <p className="mt-3 max-w-4xl text-base leading-7 text-slate-600">Toolijo keeps the conversion controls simple and close to the upload area. It is designed for visitors who need page images without an account, a software installation or a server upload step.</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-black text-slate-950">Free browser tool</h3><p className="mt-2 text-sm leading-6 text-slate-600">Use the current converter without paying or creating an account.</p></li>
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-black text-slate-950">Three quality choices</h3><p className="mt-2 text-sm leading-6 text-slate-600">Choose Standard, High or Maximum according to the detail and file size you need.</p></li>
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-black text-slate-950">One image per page</h3><p className="mt-2 text-sm leading-6 text-slate-600">Keep multipage documents in order with a separate numbered JPG for every page.</p></li>
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-black text-slate-950">Individual downloads</h3><p className="mt-2 text-sm leading-6 text-slate-600">Save only the page images you need from their result cards.</p></li>
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-black text-slate-950">Complete ZIP download</h3><p className="mt-2 text-sm leading-6 text-slate-600">Package every converted page together when you want the full set.</p></li>
+            <li className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-black text-slate-950">Local conversion</h3><p className="mt-2 text-sm leading-6 text-slate-600">The current tool processes the document in your browser instead of sending it to a conversion server.</p></li>
+          </ul>
         </section>
 
-        <section className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-2" aria-label="PDF document and PDF image conversion">
-          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Convert a PDF document to JPG images</h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">Turn a report, form, presentation or scanned PDF into numbered JPG files. The converter renders the complete visible page, including text, pictures and page decoration, rather than extracting only the words.</p>
-            <p className="mt-4 text-base leading-7 text-slate-600">Each source page becomes a separate image in the original page order. Your PDF remains unchanged while the browser creates new JPG files.</p>
-          </div>
-          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">PDF to image converter for every page</h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">Use the individual JPG button when you need one page. Use Download All ZIP when you want the complete set without clicking every page separately.</p>
-            <p className="mt-4 text-base leading-7 text-slate-600">Files are named from the PDF filename and page number, which helps keep multipage documents in sequence after download.</p>
-          </div>
+        <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm" aria-labelledby="jpg-process">
+          <h2 id="jpg-process" className="text-2xl font-black tracking-[-0.02em] text-slate-950">How Does PDF to JPG Conversion Work?</h2>
+          <p className="mt-3 text-base leading-7 text-slate-600">The browser renders each document page and saves its visible appearance as a separate JPG image. Text, pictures, colors and page decoration are preserved visually, while the source document itself remains unchanged.</p>
+          <p className="mt-4 text-base leading-7 text-slate-600">The downloaded result is an image, not an editable text document. Writing on a normal or scanned page becomes part of the picture, so this process does not recognize, translate or turn the words into editable text.</p>
+          <p className="mt-4 text-base leading-7 text-slate-600">Higher quality settings render more image detail and normally create larger dimensions and files. JPG does not support transparency, so transparent parts of a page are placed on a white background in the downloaded result.</p>
         </section>
 
         <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm" aria-labelledby="jpg-quality">
-          <h2 id="jpg-quality" className="text-2xl font-black tracking-[-0.02em] text-slate-950">Choose JPG quality and image dimensions</h2>
-          <p className="mt-3 max-w-4xl text-base leading-7 text-slate-600">Quality controls the render scale and JPEG compression. Higher settings create more pixels and usually larger files. They cannot add detail that is missing from the original PDF.</p>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-black text-slate-950">Standard</h3><p className="mt-2 text-sm leading-6 text-slate-600">Uses a 1.5× page render scale and stronger JPEG compression for smaller images and faster processing.</p></div>
-            <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5"><h3 className="font-black text-slate-950">High</h3><p className="mt-2 text-sm leading-6 text-slate-600">Uses a 2× page render scale and is the default balance between readable detail and output size.</p></div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="font-black text-slate-950">Maximum</h3><p className="mt-2 text-sm leading-6 text-slate-600">Uses a 3× page render scale and higher JPEG quality. Large or long PDFs can take more memory and time.</p></div>
+          <h2 id="jpg-quality" className="text-2xl font-black tracking-[-0.02em] text-slate-950">Choosing the Right JPG Image Quality</h2>
+          <p className="mt-3 max-w-4xl text-base leading-7 text-slate-600">Choose a setting according to how you plan to use the images. Smaller output is easier to store and share, while additional detail can be useful for fine text or graphics.</p>
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+              <thead className="bg-slate-100 text-slate-950">
+                <tr><th className="px-5 py-4 font-black">Setting</th><th className="px-5 py-4 font-black">Best for</th><th className="px-5 py-4 font-black">Output trade-off</th></tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-slate-600">
+                <tr><th scope="row" className="px-5 py-4 font-black text-slate-950">Standard</th><td className="px-5 py-4">Quick sharing and smaller image files</td><td className="px-5 py-4">Less rendered detail and lower file size</td></tr>
+                <tr className="bg-blue-50/50"><th scope="row" className="px-5 py-4 font-black text-slate-950">High</th><td className="px-5 py-4">Everyday reading, saving and reuse</td><td className="px-5 py-4">Balanced detail and file size</td></tr>
+                <tr><th scope="row" className="px-5 py-4 font-black text-slate-950">Maximum</th><td className="px-5 py-4">Small writing or detailed page graphics</td><td className="px-5 py-4">More detail with larger files and higher memory use</td></tr>
+              </tbody>
+            </table>
           </div>
+          <p className="mt-4 text-sm leading-6 text-slate-600">Actual image dimensions depend on the source page. A higher setting cannot recreate detail that is missing or blurred in the original document.</p>
         </section>
 
-        <section className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-2" aria-label="JPG output and scanned PDF details">
-          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Convert scanned PDF pages without OCR</h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">A scan can be converted because the tool renders page appearance. The JPG keeps the visible writing as pixels; it does not recognize, translate or make that writing editable.</p>
-          </div>
-          <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">JPG and JPEG output details</h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">The result uses JPEG encoding with a .jpg extension. Because JPEG has no transparency, the converter places every page on a white background before saving it.</p>
-          </div>
+        <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm" aria-labelledby="jpg-safety">
+          <h2 id="jpg-safety" className="text-2xl font-black tracking-[-0.02em] text-slate-950">Is It Safe to Convert PDF to JPG With Toolijo?</h2>
+          <p className="mt-3 text-base leading-7 text-slate-600">The current Toolijo converter processes your selected document locally in the browser and does not upload it to a conversion server. This limits the need to transfer the document during conversion, while the browser still downloads the website code required to run the tool.</p>
+          <p className="mt-4 text-base leading-7 text-slate-600">No online workflow can promise absolute security. Use a trusted device, keep your browser updated and follow your organization’s rules before working with confidential or regulated documents.</p>
         </section>
 
         <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-blue-100 bg-blue-50 p-7" aria-labelledby="jpg-related">
-          <h2 id="jpg-related" className="text-2xl font-black tracking-[-0.02em] text-slate-950">Work with the converted images</h2>
-          <p className="mt-3 text-base leading-7 text-slate-600">To reduce a downloaded image after conversion, use <a href="/compress-image" className="font-bold text-blue-700 underline underline-offset-2">Compress Image</a>. To combine JPG files back into a document, use <a href="/jpg-to-pdf" className="font-bold text-blue-700 underline underline-offset-2">JPG to PDF</a>.</p>
+          <h2 id="jpg-related" className="text-2xl font-black tracking-[-0.02em] text-slate-950">Continue Working With Your Images</h2>
+          <p className="mt-3 text-base leading-7 text-slate-600">After downloading, use <a href="/compress-image" className="font-bold text-blue-700 underline underline-offset-2">Compress Image</a> when you need a smaller file. Use <a href="/jpg-to-pdf" className="font-bold text-blue-700 underline underline-offset-2">JPG to PDF</a> to combine pictures into a document, or <a href="/image-converter" className="font-bold text-blue-700 underline underline-offset-2">Image Converter</a> when you need a different image format.</p>
         </section>
 
         <section className="mx-auto mt-8 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="jpg-faq">
-          <div className="mx-auto max-w-3xl text-center"><h2 id="jpg-faq" className="text-3xl font-black tracking-[-0.03em] text-slate-950">PDF to JPG FAQ</h2><p className="mt-3 text-base leading-7 text-slate-600">Answers about page conversion, image quality, JPG downloads and browser processing.</p></div>
+          <div className="mx-auto max-w-3xl text-center"><h2 id="jpg-faq" className="text-3xl font-black tracking-[-0.03em] text-slate-950">Common Questions About Converting PDF to JPG</h2><p className="mt-3 text-base leading-7 text-slate-600">Direct answers about page output, image quality, downloads and browser processing.</p></div>
           <div className="mt-8 grid gap-5 md:grid-cols-2">{faqItems.map((item)=>(<div key={item.question} className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="text-base font-black text-slate-950">{item.question}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{item.answer}</p></div>))}</div>
         </section>
 

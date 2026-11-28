@@ -956,7 +956,7 @@ export default function ImageTranslatorPage() {
               you review it and then creates the translation.
             </p>
             <p className="mt-4 text-base leading-7 text-slate-600">
-              <a href="/image-to-text" className="font-semibold text-violet-700 underline underline-offset-4">Image to Text converter</a> copies the original English writing from a picture.
+              <a href="/extract-text-from-image" className="font-semibold text-violet-700 underline underline-offset-4">Image to Text converter</a> copies the original English writing from a picture.
               That tool is currently configured for English OCR and gives you
               the recognized words without a translation step.
             </p>

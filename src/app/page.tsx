@@ -967,14 +967,14 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/pdf-to-word"
+                  href="/converting-pdf-to-word"
                   className="block transition hover:text-violet-700"
                 >
                   PDF to Word
                 </a>
 
                 <a
-                  href="/pdf-to-excel"
+                  href="/convert-pdf-to-excel"
                   className="block transition hover:text-violet-700"
                 >
                   PDF to Excel

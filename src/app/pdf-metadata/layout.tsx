@@ -4,8 +4,8 @@ import RelatedTools from "@/components/RelatedTools";
 
 const seo = {
   ...toolSeo["/pdf-metadata"],
-  title: "PDF Metadata Editor - View & Edit PDF Properties",
-  description: "View and edit PDF metadata online for free. Change title, author, subject, keywords, creator and producer, then download your updated PDF.",
+  title: "PDF Metadata – Free Viewer and Editor",
+  description: "View PDF metadata with a free PDF metadata viewer. Use the PDF metadata editor to update title, author, subject and keywords, then download your PDF.",
 };
 
 export const metadata: Metadata = {

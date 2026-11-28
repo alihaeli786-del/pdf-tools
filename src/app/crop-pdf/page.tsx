@@ -512,7 +512,7 @@ export default function CropPdfPage() {
 
   const faqItems = [
     {
-      "question": "How do I crop a PDF online?",
+      "question": "How do I crop PDF file pages online?",
       "answer": "Upload a PDF, then either draw a crop box or choose Auto-crop white margins. Use the page controls to review the result. Selected pages exports saved individual crops, All pages shares one box across the document, and Page range shares one box across the page numbers you enter. Click Crop PDF to create the download."
     },
     {
@@ -568,9 +568,9 @@ export default function CropPdfPage() {
   const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Toolijo Crop PDF",
+    "name": "Toolijo Free PDF Cropper",
     "url": "https://toolijo.com/crop-pdf",
-    "description": "Crop PDF pages online for free. Auto-trim white margins with padding, crop individual pages or page ranges, preview changes and download your PDF.",
+    "description": "Crop PDF pages online with a free PDF cropper. Trim white margins, crop individual pages or ranges, preview changes and download your updated PDF.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web",
     "isAccessibleForFree": true
@@ -598,11 +598,11 @@ export default function CropPdfPage() {
           </div>}
 
           <h1 className={file ? "text-xl font-bold tracking-tight text-slate-900 sm:text-2xl md:text-3xl" : "text-4xl font-bold tracking-tight text-slate-900 md:text-5xl"}>
-            Crop PDF Online - Trim PDF Pages Free
+            Crop PDF – Free PDF Cropper
           </h1>
 
           <p className={file ? "sr-only" : "mt-4 text-lg text-slate-600"}>
-            Crop PDF pages online for free. Auto-trim white margins with padding or draw and move a crop box yourself. Work with individual pages, all pages or a page range, review the result and download the PDF. Processing runs in your browser.
+            Crop PDF pages online with Toolijo&apos;s free PDF cropper. Upload a document, trim white margins automatically or draw and move the crop box yourself. Apply the crop to selected pages, all pages or a page range, review the result and download the updated PDF. Processing runs in your browser.
           </p>
         </div>
 
@@ -1068,7 +1068,7 @@ export default function CropPdfPage() {
 
         <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="crop-pdf-steps">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 id="crop-pdf-steps" className="text-3xl font-black tracking-tight text-slate-950 md:text-4xl">How to crop a PDF online</h2>
+            <h2 id="crop-pdf-steps" className="text-3xl font-black tracking-tight text-slate-950 md:text-4xl">How to Crop PDF File Pages Online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Select the visible page area, choose where to apply it, then save and review the PDF.</p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -1089,7 +1089,7 @@ export default function CropPdfPage() {
 
         <section className="mx-auto mt-8 grid max-w-6xl gap-6 md:grid-cols-2" aria-label="PDF cropping options">
           <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Trim PDF margins with a visual crop box</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Use the PDF Cropper to Trim Margins Visually</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Bring the visible page edges closer to a paragraph, diagram or scanned document. Draw the box around the content you need, leaving room for any headings, notes and page numbers you want to display.</p>
             <p className="mt-4 text-base leading-7 text-slate-600">The Top, Right, Bottom and Left values show the selected margins as percentages. Adjust them by dragging the box handles. Use Clear selection to start over.</p>
           </div>
