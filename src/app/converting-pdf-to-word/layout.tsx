@@ -1,3 +1,5 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
@@ -8,7 +10,7 @@ const seo = {
   description: "Converting PDF to Word is free with Toolijo. Turn selectable PDF text into an editable DOCX in your browser without an account or server upload.",
 };
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -27,11 +29,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PdfToWordLayout({ children }: { children: React.ReactNode }) {
+export default async function PdfToWordLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/converting-pdf-to-word"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/converting-pdf-to-word" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/converting-pdf-to-word",originalMetadata); }
+
+export const revalidate = 60;

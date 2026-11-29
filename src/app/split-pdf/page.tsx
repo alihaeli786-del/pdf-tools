@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -332,13 +334,13 @@ const resultSectionRef = useRef<HTMLDivElement>(null);
             PDF Tool
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-slate-950 md:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-950 md:text-5xl"><CmsText field="title">
             Split PDF Online - Separate PDF Pages Free
-          </h1>
+          </CmsText></h1>
 
-          <p className="mt-4 text-lg text-slate-600">
+          <p className="mt-4 text-lg text-slate-600"><CmsText field="intro">
             Split PDF files online for free. Separate or extract the pages you need and create new PDF files directly in your browser.
-          </p>
+          </CmsText></p>
         </div>
 
         <div className="mt-8 rounded-[30px] border border-slate-200 bg-white p-5 shadow-[0_14px_45px_rgba(15,23,42,0.07)] md:p-8">
@@ -699,7 +701,7 @@ const resultSectionRef = useRef<HTMLDivElement>(null);
           )}
         </div>
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to split a PDF online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Upload your PDF, choose how you want to split the document, configure the pages or ranges if needed, then create and download the new PDF files.</p>
@@ -718,7 +720,7 @@ const resultSectionRef = useRef<HTMLDivElement>(null);
               <p className="mt-2 text-sm leading-6 text-slate-600">Create the split files, review the results, and download the PDFs you need.</p>
             </div>
           </div>
-        </section>
+        </section></CmsBody>
 
       </section>
     </main>

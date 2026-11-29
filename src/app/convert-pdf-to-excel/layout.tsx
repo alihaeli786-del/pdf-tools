@@ -1,3 +1,5 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
@@ -8,7 +10,7 @@ const seo = {
   description: "Convert PDF to Excel in your browser for free. Extract selectable table text, choose one sheet or separate sheets, and download an editable XLSX workbook.",
 };
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -27,11 +29,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PdfToExcelLayout({ children }: { children: React.ReactNode }) {
+export default async function PdfToExcelLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/convert-pdf-to-excel"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/convert-pdf-to-excel" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/convert-pdf-to-excel",originalMetadata); }
+
+export const revalidate = 60;

@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useRef, useState } from "react";
 import type { DragEvent } from "react";
@@ -314,13 +316,13 @@ export default function OrganizePdfPage() {
             <GripVertical size={30} />
           </div>
 
-          <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+          <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl"><CmsText field="title">
             Organize PDF Pages - Reorder PDF Online Free
-          </h1>
+          </CmsText></h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg"><CmsText field="intro">
             Organize PDF pages online for free. Reorder pages, remove unwanted pages and download a clean PDF in the order you need.
-          </p>
+          </CmsText></p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-semibold text-slate-500">
             <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
@@ -638,7 +640,7 @@ export default function OrganizePdfPage() {
           </p>
         </div>
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to organize PDF pages online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Upload a PDF, rearrange pages into the order you want, remove pages you do not need, then download the organized document.</p>
@@ -668,7 +670,7 @@ export default function OrganizePdfPage() {
             <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Private browser-based processing</h2>
             <p className="mt-3 text-base leading-7 text-slate-600">Your PDF is processed locally in your browser and does not need to be uploaded to a remote conversion server.</p>
           </div>
-        </section>
+        </section></CmsBody>
 
       </section>
     </main>

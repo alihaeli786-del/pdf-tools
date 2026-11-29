@@ -1,4 +1,6 @@
-﻿import type { Metadata } from "next";
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
+import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -8,7 +10,7 @@ const seo = {
   description: "Translate image text with OCR. Translate an image between English and Spanish, French, German or Chinese, including “image translate to English” support.",
 };
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -27,15 +29,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ImageTranslatorLayout({
+export default async function ImageTranslatorLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/translate-image"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/translate-image" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/translate-image",originalMetadata); }
+
+export const revalidate = 60;

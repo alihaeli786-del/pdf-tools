@@ -1,29 +1,31 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider, CmsBody, CmsText, CmsOriginal } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: "Cookie Policy",
   description: "Learn how Toolijo uses analytics cookies, browser storage and consent preferences when you use our website.",
   alternates: { canonical: "/cookies" },
 };
 
-export default function CookiesPage() {
+export default async function CookiesPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <CmsProvider data={(await loadPage("/cookies"))?.editorial ?? null}><main className="min-h-screen bg-slate-50 text-slate-900">
       <section className="border-b border-slate-200 bg-white px-5 py-16 md:px-6 md:py-20">
         <div className="mx-auto max-w-4xl">
           <Link href="/" className="inline-block">
             <img src="/toolijo-logo.png" alt="Toolijo" className="h-11 w-auto max-w-[220px] object-contain" />
           </Link>
-          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl">Cookie Policy</h1>
-          <p className="mt-4 text-sm font-semibold text-slate-500">Last updated: September 16, 2026</p>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">
+          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl"><CmsText field="title">Cookie Policy</CmsText></h1>
+          <CmsOriginal><p className="mt-4 text-sm font-semibold text-slate-500">Last updated: September 16, 2026</p></CmsOriginal>
+          <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600"><CmsText field="intro">
             This Cookie Policy explains how Toolijo uses browser storage and analytics technologies when you visit our website.
-          </p>
+          </CmsText></p>
         </div>
       </section>
 
-      <section className="px-5 py-14 md:px-6 md:py-16">
+      <CmsBody><section className="px-5 py-14 md:px-6 md:py-16">
         <div className="mx-auto max-w-4xl space-y-6">
           <CookieSection title="1. What are cookies?">
             <p>Cookies are small pieces of information that websites can store in your browser. Similar browser technologies, such as local storage, can also remember settings or preferences.</p>
@@ -74,7 +76,7 @@ export default function CookiesPage() {
           </div>
         </div>
       </section>
-    </main>
+    </CmsBody></main></CmsProvider>
   );
 }
 
@@ -86,3 +88,7 @@ function CookieSection({ title, children }: { title: string; children: React.Rea
     </section>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/cookies",originalMetadata); }
+
+export const revalidate = 60;

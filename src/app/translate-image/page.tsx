@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody, CmsFaq } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -419,12 +421,12 @@ export default function ImageTranslatorPage() {
         }}
       />
 
-      <script
+      <CmsFaq><script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(faqSchema),
         }}
-      />
+      /></CmsFaq>
 
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-12 text-center sm:px-6">
@@ -432,16 +434,16 @@ export default function ImageTranslatorPage() {
             <ScanText size={30} />
           </div>
 
-          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">
+          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl"><CmsText field="title">
             Translate Image – Free Online Image Translator
-          </h1>
+          </CmsText></h1>
 
-          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg"><CmsText field="intro">
             Translate image text from photos and screenshots with OCR. Choose
             the language shown in the picture, extract and correct the words,
             then translate between English and Spanish, French, German or
             Simplified Chinese. Copy the result or download it as a TXT file.
-          </p>
+          </CmsText></p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-bold text-slate-600">
             <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
@@ -816,7 +818,7 @@ export default function ImageTranslatorPage() {
         </p>
       </section>
 
-      <section className="border-y border-slate-200 bg-white" aria-labelledby="image-translation-steps">
+      <CmsBody><section className="border-y border-slate-200 bg-white" aria-labelledby="image-translation-steps">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="text-center">
             <h2 id="image-translation-steps" className="text-3xl font-black tracking-tight text-slate-950">
@@ -993,7 +995,7 @@ export default function ImageTranslatorPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section></CmsBody>
     </main>
   );
 }

@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody, CmsFaq } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -574,7 +576,7 @@ export default function PdfToWordPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema).replace(/</g, "\\u003c") }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+      <CmsFaq><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} /></CmsFaq>
       <section className="mx-auto max-w-[1500px] px-5 py-10">
 
         <div className="mx-auto max-w-3xl text-center">
@@ -582,13 +584,13 @@ export default function PdfToWordPage() {
             PDF Tool
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl"><CmsText field="title">
             Converting PDF to Word – Free Online Converter
-          </h1>
+          </CmsText></h1>
 
-          <p className="mt-4 text-lg text-slate-600">
+          <p className="mt-4 text-lg text-slate-600"><CmsText field="intro">
             Converting PDF to Word with Toolijo turns selectable text from your document into an editable DOCX. Choose readable paragraphs or positioned lines, then download the result free without an account or a conversion-server upload.
-          </p>
+          </CmsText></p>
         </div>
 
         <input
@@ -917,7 +919,7 @@ export default function PdfToWordPage() {
           </div>
         )}
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="word-steps">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="word-steps">
           <div className="mx-auto max-w-3xl text-center">
             <h2 id="word-steps" className="text-3xl font-bold tracking-tight text-slate-950">How to Convert PDF to Word Online</h2>
             <p className="mt-3 text-base leading-7 text-slate-600">Upload a text-based document, decide how its words should be arranged and review the downloaded DOCX.</p>
@@ -955,7 +957,7 @@ export default function PdfToWordPage() {
         <section className="mx-auto mt-8 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="word-faq">
           <div className="mx-auto max-w-3xl text-center"><h2 id="word-faq" className="text-3xl font-bold tracking-tight text-slate-950">PDF to Word FAQ</h2><p className="mt-3 text-base leading-7 text-slate-600">Help with editable DOCX files, conversion modes and source document limits.</p></div>
           <div className="mt-8 grid gap-5 md:grid-cols-2">{faqItems.map((item)=>(<div key={item.question} className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="text-base font-bold text-slate-950">{item.question}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{item.answer}</p></div>))}</div>
-        </section>
+        </section></CmsBody>
       </section>
     </main>
   );

@@ -1,10 +1,12 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
 const seo = toolSeo["/image-converter"];
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -23,11 +25,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ImageConverterLayout({ children }: { children: React.ReactNode }) {
+export default async function ImageConverterLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/image-converter"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/image-converter" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/image-converter",originalMetadata); }
+
+export const revalidate = 60;

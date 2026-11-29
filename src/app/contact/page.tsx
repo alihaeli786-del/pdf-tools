@@ -1,28 +1,30 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider, CmsBody, CmsText } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: "Contact Toolijo",
   description: "Contact Toolijo for questions, feedback, privacy concerns or help with our online PDF and image tools.",
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <CmsProvider data={(await loadPage("/contact"))?.editorial ?? null}><main className="min-h-screen bg-slate-50 text-slate-900">
       <section className="border-b border-slate-200 bg-white px-5 py-16 md:px-6 md:py-20">
         <div className="mx-auto max-w-4xl text-center">
           <Link href="/" className="inline-block">
             <img src="/toolijo-logo.png" alt="Toolijo" className="mx-auto h-11 w-auto max-w-[220px] object-contain" />
           </Link>
-          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl">Contact Toolijo</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600">
+          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl"><CmsText field="title">Contact Toolijo</CmsText></h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600"><CmsText field="intro">
             Have a question, found an issue, or want to share feedback about a Toolijo PDF or image tool? We would be glad to hear from you.
-          </p>
+          </CmsText></p>
         </div>
       </section>
 
-      <section className="px-5 py-14 md:px-6 md:py-20">
+      <CmsBody><section className="px-5 py-14 md:px-6 md:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm md:p-8">
@@ -62,6 +64,10 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </main>
+    </CmsBody></main></CmsProvider>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/contact",originalMetadata); }
+
+export const revalidate = 60;

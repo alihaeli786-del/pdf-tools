@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useRef, useState } from "react";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
@@ -404,13 +406,13 @@ export default function PageNumbersPdfPage() {
             PDF Tool
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl"><CmsText field="title">
             Add Page Numbers to PDF Online Free
-          </h1>
+          </CmsText></h1>
 
-          <p className="mt-4 text-lg text-slate-600">
+          <p className="mt-4 text-lg text-slate-600"><CmsText field="intro">
             Add page numbers to PDF files online for free. Customize the numbering style and position, preview the result and download your finished PDF.
-          </p>
+          </CmsText></p>
         </div>
 
         <input
@@ -814,7 +816,7 @@ export default function PageNumbersPdfPage() {
           </div>
         )}
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to add page numbers to a PDF online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Upload your PDF, customize the numbering style and position, preview the result, then download the numbered document.</p>
@@ -844,7 +846,7 @@ export default function PageNumbersPdfPage() {
             <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Preview before you save</h2>
             <p className="mt-3 text-base leading-7 text-slate-600">The live preview updates as you change the settings so you can check the appearance before creating the numbered PDF.</p>
           </div>
-        </section>
+        </section></CmsBody>
 
       </section>
     </main>

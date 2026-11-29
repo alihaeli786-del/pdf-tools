@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody, CmsFaq } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
@@ -589,7 +591,7 @@ export default function CropPdfPage() {
   return (
     <main className="min-h-screen bg-[#f7f8fc]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema).replace(/</g, "\\u003c") }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+      <CmsFaq><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} /></CmsFaq>
       <section className={file ? "mx-auto max-w-[1800px] px-3 py-5 sm:px-5" : "mx-auto max-w-[1500px] px-5 py-10"}>
 
         <div className="mx-auto max-w-3xl text-center">
@@ -597,13 +599,13 @@ export default function CropPdfPage() {
             PDF Tool
           </div>}
 
-          <h1 className={file ? "text-xl font-bold tracking-tight text-slate-900 sm:text-2xl md:text-3xl" : "text-4xl font-bold tracking-tight text-slate-900 md:text-5xl"}>
+          <h1 className={file ? "text-xl font-bold tracking-tight text-slate-900 sm:text-2xl md:text-3xl" : "text-4xl font-bold tracking-tight text-slate-900 md:text-5xl"}><CmsText field="title">
             Crop PDF – Free PDF Cropper
-          </h1>
+          </CmsText></h1>
 
-          <p className={file ? "sr-only" : "mt-4 text-lg text-slate-600"}>
+          <p className={file ? "sr-only" : "mt-4 text-lg text-slate-600"}><CmsText field="intro">
             Crop PDF pages online with Toolijo&apos;s free PDF cropper. Upload a document, trim white margins automatically or draw and move the crop box yourself. Apply the crop to selected pages, all pages or a page range, review the result and download the updated PDF. Processing runs in your browser.
-          </p>
+          </CmsText></p>
         </div>
 
         <input
@@ -1066,7 +1068,7 @@ export default function CropPdfPage() {
           </div>
         )}
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="crop-pdf-steps">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="crop-pdf-steps">
           <div className="mx-auto max-w-3xl text-center">
             <h2 id="crop-pdf-steps" className="text-3xl font-black tracking-tight text-slate-950 md:text-4xl">How to Crop PDF File Pages Online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Select the visible page area, choose where to apply it, then save and review the PDF.</p>
@@ -1139,7 +1141,7 @@ export default function CropPdfPage() {
               </div>
             ))}
           </div>
-        </section>
+        </section></CmsBody>
 
       </section>
     </main>

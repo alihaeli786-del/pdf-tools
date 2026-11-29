@@ -1,3 +1,5 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
@@ -8,7 +10,7 @@ const seo = {
   description: "View PDF metadata with a free PDF metadata viewer. Use the PDF metadata editor to update title, author, subject and keywords, then download your PDF.",
 };
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -27,11 +29,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PdfMetadataLayout({ children }: { children: React.ReactNode }) {
+export default async function PdfMetadataLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/pdf-metadata"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/pdf-metadata" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/pdf-metadata",originalMetadata); }
+
+export const revalidate = 60;

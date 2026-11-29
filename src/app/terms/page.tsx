@@ -1,29 +1,31 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider, CmsBody, CmsText, CmsOriginal } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: "Terms of Use",
   description: "Read the Toolijo Terms of Use for using our online PDF and image tools, including permitted use, responsibilities and service limitations.",
   alternates: { canonical: "/terms" },
 };
 
-export default function TermsPage() {
+export default async function TermsPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <CmsProvider data={(await loadPage("/terms"))?.editorial ?? null}><main className="min-h-screen bg-slate-50 text-slate-900">
       <section className="border-b border-slate-200 bg-white px-5 py-16 md:px-6 md:py-20">
         <div className="mx-auto max-w-4xl">
           <Link href="/" className="inline-block">
             <img src="/toolijo-logo.png" alt="Toolijo" className="h-11 w-auto max-w-[220px] object-contain" />
           </Link>
-          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl">Terms of Use</h1>
-          <p className="mt-4 text-sm font-semibold text-slate-500">Last updated: September 16, 2026</p>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">
+          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl"><CmsText field="title">Terms of Use</CmsText></h1>
+          <CmsOriginal><p className="mt-4 text-sm font-semibold text-slate-500">Last updated: September 16, 2026</p></CmsOriginal>
+          <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600"><CmsText field="intro">
             These Terms of Use apply when you access or use Toolijo and its online PDF and image tools.
-          </p>
+          </CmsText></p>
         </div>
       </section>
 
-      <section className="px-5 py-14 md:px-6 md:py-16">
+      <CmsBody><section className="px-5 py-14 md:px-6 md:py-16">
         <div className="mx-auto max-w-4xl space-y-6">
           <TermsSection title="1. Acceptance of these terms">
             <p>By using Toolijo, you agree to use the website and its tools in accordance with these Terms of Use and applicable law.</p>
@@ -93,7 +95,7 @@ export default function TermsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </CmsBody></main></CmsProvider>
   );
 }
 
@@ -105,3 +107,7 @@ function TermsSection({ title, children }: { title: string; children: React.Reac
     </section>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/terms",originalMetadata); }
+
+export const revalidate = 60;

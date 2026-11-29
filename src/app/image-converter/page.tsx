@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import {
   useRef,
@@ -2339,16 +2341,16 @@ export default function ImageConverterPage() {
             Professional Image Converter
           </div>
 
-          <h1 className="mt-5 text-4xl font-black tracking-[-0.035em] text-slate-950 md:text-6xl">
+          <h1 className="mt-5 text-4xl font-black tracking-[-0.035em] text-slate-950 md:text-6xl"><CmsText field="title">
             Image Converter Online
             <span className="block bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
               JPG, PNG, WebP & More
             </span>
-          </h1>
+          </CmsText></h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg"><CmsText field="intro">
             Convert JPG, PNG, WebP and other image formats online for free. Batch convert images, adjust quality and process files directly in your browser.
-          </p>
+          </CmsText></p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
 
@@ -2876,7 +2878,7 @@ export default function ImageConverterPage() {
           </div>
         )}
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to convert images online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Upload one or multiple images, choose the output format and quality, convert them in your browser, then download the finished files.</p>
@@ -2907,7 +2909,7 @@ export default function ImageConverterPage() {
             <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Private browser-based conversion</h2>
             <p className="mt-3 text-base leading-7 text-slate-600">Your images are processed directly in your browser, so conversion can happen without sending them to a remote conversion server.</p>
           </div>
-        </section>
+        </section></CmsBody>
 
       </section>
     </main>

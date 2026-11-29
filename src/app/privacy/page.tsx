@@ -1,29 +1,31 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider, CmsBody, CmsText, CmsOriginal } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: "Privacy Policy",
   description: "Read the Toolijo Privacy Policy and learn how files, browser permissions, technical data and privacy are handled when using Toolijo.",
   alternates: { canonical: "/privacy" },
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <CmsProvider data={(await loadPage("/privacy"))?.editorial ?? null}><main className="min-h-screen bg-slate-50 text-slate-900">
       <section className="border-b border-slate-200 bg-white px-5 py-16 md:px-6 md:py-20">
         <div className="mx-auto max-w-4xl">
           <Link href="/" className="inline-block">
             <img src="/toolijo-logo.png" alt="Toolijo" className="h-11 w-auto max-w-[220px] object-contain" />
           </Link>
-          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl">Privacy Policy</h1>
-          <p className="mt-4 text-sm font-semibold text-slate-500">Last updated: September 16, 2026</p>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">
+          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl"><CmsText field="title">Privacy Policy</CmsText></h1>
+          <CmsOriginal><p className="mt-4 text-sm font-semibold text-slate-500">Last updated: September 16, 2026</p></CmsOriginal>
+          <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600"><CmsText field="intro">
             This Privacy Policy explains how Toolijo handles information when you use our website and online PDF and image tools.
-          </p>
+          </CmsText></p>
         </div>
       </section>
 
-      <section className="px-5 py-14 md:px-6 md:py-16">
+      <CmsBody><section className="px-5 py-14 md:px-6 md:py-16">
         <div className="mx-auto max-w-4xl space-y-6">
           <PolicySection title="1. Information you provide">
             <p>Toolijo currently does not require you to create an account to use the available tools.</p>
@@ -86,7 +88,7 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
-    </main>
+    </CmsBody></main></CmsProvider>
   );
 }
 
@@ -98,3 +100,7 @@ function PolicySection({ title, children }: { title: string; children: React.Rea
     </section>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/privacy",originalMetadata); }
+
+export const revalidate = 60;

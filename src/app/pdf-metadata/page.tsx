@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody, CmsFaq } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -268,7 +270,7 @@ export default function PdfMetadataPage() {
   return (
     <main className="min-h-screen bg-slate-50">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema).replace(/</g, "\\u003c") }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+      <CmsFaq><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} /></CmsFaq>
       <section className="mx-auto max-w-[1200px] px-5 py-10">
 
         <div className="mx-auto max-w-3xl text-center">
@@ -276,13 +278,13 @@ export default function PdfMetadataPage() {
             PDF Tool
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl"><CmsText field="title">
             PDF Metadata – Free Viewer and Editor
-          </h1>
+          </CmsText></h1>
 
-          <p className="mt-4 text-lg text-slate-600">
+          <p className="mt-4 text-lg text-slate-600"><CmsText field="intro">
             Check PDF metadata with Toolijo&apos;s free PDF metadata viewer, then use the PDF metadata editor to update the title, author, subject, keywords, creator or producer. Save a new PDF with your changes while the original file remains unchanged.
-          </p>
+          </CmsText></p>
         </div>
 
         <input
@@ -623,7 +625,7 @@ export default function PdfMetadataPage() {
           </div>
         )}
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="metadata-steps">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="metadata-steps">
           <div className="mx-auto max-w-3xl text-center">
             <h2 id="metadata-steps" className="text-3xl font-bold tracking-tight text-slate-950">How to View and Edit PDF Metadata</h2>
             <p className="mt-3 text-base leading-7 text-slate-600">Review the document properties, update the fields you need and save a separate PDF.</p>
@@ -701,7 +703,7 @@ export default function PdfMetadataPage() {
               </div>
             ))}
           </div>
-        </section>
+        </section></CmsBody>
       </section>
     </main>
   );

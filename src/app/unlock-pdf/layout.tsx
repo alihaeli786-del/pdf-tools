@@ -1,10 +1,12 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
 const seo = toolSeo["/unlock-pdf"];
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -23,11 +25,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function UnlockPdfLayout({ children }: { children: React.ReactNode }) {
+export default async function UnlockPdfLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/unlock-pdf"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/unlock-pdf" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/unlock-pdf",originalMetadata); }
+
+export const revalidate = 60;

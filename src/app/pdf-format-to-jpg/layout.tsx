@@ -1,3 +1,5 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
@@ -8,7 +10,7 @@ const seo = {
   description: "Convert PDF to JPG online for free. Change PDF format to JPG in your browser, choose image quality, and download each page as an image.",
 };
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -27,11 +29,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PdfFormatToJpgLayout({ children }: { children: React.ReactNode }) {
+export default async function PdfFormatToJpgLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/pdf-format-to-jpg"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/pdf-format-to-jpg" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/pdf-format-to-jpg",originalMetadata); }
+
+export const revalidate = 60;

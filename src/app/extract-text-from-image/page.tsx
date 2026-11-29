@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody, CmsFaq } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -310,12 +312,12 @@ export default function ImageToTextPage() {
         }}
       />
 
-      <script
+      <CmsFaq><script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(faqSchema),
         }}
-      />
+      /></CmsFaq>
 
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-12 text-center sm:px-6">
@@ -323,16 +325,16 @@ export default function ImageToTextPage() {
             <ScanText size={30} />
           </div>
 
-          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">
+          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl"><CmsText field="title">
             Extract Text from Image – Free Online OCR
-          </h1>
+          </CmsText></h1>
 
-          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg"><CmsText field="intro">
             Extract text from image files with English OCR in your browser.
             Upload or paste a JPG, PNG or WebP, review the editable result,
             then copy the words or download a TXT file. This free Image to
             Text converter requires no account.
-          </p>
+          </CmsText></p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-bold text-slate-600">
             <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
@@ -518,7 +520,7 @@ export default function ImageToTextPage() {
         </p>
       </section>
 
-      <section className="border-y border-slate-200 bg-white" aria-labelledby="image-to-text-steps">
+      <CmsBody><section className="border-y border-slate-200 bg-white" aria-labelledby="image-to-text-steps">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="text-center">
             <h2 id="image-to-text-steps" className="text-3xl font-black tracking-tight text-slate-950">
@@ -681,7 +683,7 @@ export default function ImageToTextPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section></CmsBody>
     </main>
   );
 }

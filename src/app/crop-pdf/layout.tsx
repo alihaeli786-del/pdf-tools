@@ -1,3 +1,5 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
@@ -8,7 +10,7 @@ const seo = {
   description: "Crop PDF pages online with a free PDF cropper. Trim white margins, crop individual pages or ranges, preview changes and download your updated PDF.",
 };
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -27,11 +29,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CropPdfLayout({ children }: { children: React.ReactNode }) {
+export default async function CropPdfLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/crop-pdf"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/crop-pdf" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/crop-pdf",originalMetadata); }
+
+export const revalidate = 60;

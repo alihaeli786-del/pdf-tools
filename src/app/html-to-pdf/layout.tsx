@@ -1,10 +1,12 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
 const seo = toolSeo["/html-to-pdf"];
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -23,15 +25,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HtmlToPdfLayout({
+export default async function HtmlToPdfLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/html-to-pdf"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/html-to-pdf" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/html-to-pdf",originalMetadata); }
+
+export const revalidate = 60;

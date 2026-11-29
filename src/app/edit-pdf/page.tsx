@@ -1,4 +1,6 @@
 "use client";
+import { EditorLoading } from "@/lib/toolijo-editorial/Slots";
+
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
@@ -27,7 +29,7 @@ export default function FinalEditorTest() {
   }, []);
 
   if (isMobile === null) {
-    return <main className="p-6">Loading editor...</main>;
+    return <EditorLoading/>;
   }
 
   return isMobile ? <MobileEditor /> : <DesktopEditor />;

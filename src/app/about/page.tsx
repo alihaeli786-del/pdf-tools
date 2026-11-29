@@ -1,7 +1,9 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider, CmsBody, CmsText } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: "About Toolijo",
   description: "Learn about Toolijo, a growing collection of simple online tools for editing, converting and managing PDF and image files.",
   alternates: {
@@ -9,22 +11,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <CmsProvider data={(await loadPage("/about"))?.editorial ?? null}><main className="min-h-screen bg-slate-50 text-slate-900">
       <section className="border-b border-slate-200 bg-white px-5 py-16 md:px-6 md:py-24">
         <div className="mx-auto max-w-4xl text-center">
           <Link href="/" className="inline-block">
             <img src="/toolijo-logo.png" alt="Toolijo" className="mx-auto h-12 w-auto max-w-[230px] object-contain" />
           </Link>
-          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl">About Toolijo</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+          <h1 className="mt-8 text-4xl font-black tracking-[-0.04em] text-slate-950 md:text-5xl"><CmsText field="title">About Toolijo</CmsText></h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-600"><CmsText field="intro">
             Toolijo is a growing collection of straightforward online tools designed to make everyday PDF and image tasks easier.
-          </p>
+          </CmsText></p>
         </div>
       </section>
 
-      <section className="px-5 py-16 md:px-6 md:py-20">
+      <CmsBody><section className="px-5 py-16 md:px-6 md:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="grid gap-6 md:grid-cols-3">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -68,6 +70,10 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </CmsBody></main></CmsProvider>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/about",originalMetadata); }
+
+export const revalidate = 60;

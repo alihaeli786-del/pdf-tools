@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import {
   useRef,
@@ -735,16 +737,16 @@ export default function CompressImagePage() {
             Image Compression Tool
           </div>
 
-          <h1 className="mt-5 text-4xl font-black tracking-[-0.035em] text-slate-950 md:text-6xl">
+          <h1 className="mt-5 text-4xl font-black tracking-[-0.035em] text-slate-950 md:text-6xl"><CmsText field="title">
             Compress Images Online
             <span className="block bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
               Reduce File Size Free
             </span>
-          </h1>
+          </CmsText></h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg"><CmsText field="intro">
             Compress JPG, PNG and WebP images online for free. Reduce file size, adjust quality and process images directly in your browser without uploading them to a server.
-          </p>
+          </CmsText></p>
 
         </div>
 
@@ -1456,7 +1458,7 @@ export default function CompressImagePage() {
         )}
 
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to compress images online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Choose your JPG, PNG or WebP images, select a target file size or manual quality level, then compress and download the optimized files.</p>
@@ -1491,7 +1493,7 @@ export default function CompressImagePage() {
         <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-violet-100 bg-violet-50/60 p-7 md:p-9">
           <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Compress JPG, PNG and WebP images</h2>
           <p className="mt-3 max-w-4xl text-base leading-7 text-slate-600">Toolijo supports JPG, JPEG, PNG and WebP image compression. Process multiple images in one session and download all compressed files together when you are finished.</p>
-        </section>
+        </section></CmsBody>
 
       </section>
 

@@ -1,4 +1,6 @@
-﻿import type { Metadata } from "next";
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
+import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -8,7 +10,7 @@ const seo = {
   description: "Extract text from image files with free browser-based OCR. Use the Image to Text converter for JPG, PNG or WebP, then edit, copy or download the result.",
 };
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -27,15 +29,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ImageToTextLayout({
+export default async function ImageToTextLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/extract-text-from-image"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/extract-text-from-image" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/extract-text-from-image",originalMetadata); }
+
+export const revalidate = 60;

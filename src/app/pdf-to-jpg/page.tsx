@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody, CmsFaq } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -299,7 +301,7 @@ export default function PdfToJpgPage() {
   return (
     <main className="min-h-screen bg-[#f8fafc]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema).replace(/</g, "\\u003c") }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+      <CmsFaq><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} /></CmsFaq>
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
@@ -312,13 +314,13 @@ export default function PdfToJpgPage() {
               Fast browser conversion
             </div>
 
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl"><CmsText field="title">
               PDF Format to JPG – PDF to JPG
-            </h1>
+            </CmsText></h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg"><CmsText field="intro">
               Toolijo lets you change PDF format to JPG directly in your browser. Select a document, choose a quality setting, and convert PDF to JPG without creating an account. Each page becomes a separate image that you can download alone or with the full set in a ZIP file.
-            </p>
+            </CmsText></p>
           </div>
         </div>
       </section>
@@ -663,7 +665,7 @@ export default function PdfToJpgPage() {
           </p>
         </div>
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to Convert PDF to JPG Online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">You can convert PDF to JPG in three steps. The converter keeps the process on one page and gives you a separate image for every document page.</p>
@@ -736,7 +738,7 @@ export default function PdfToJpgPage() {
         <section className="mx-auto mt-8 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10" aria-labelledby="jpg-faq">
           <div className="mx-auto max-w-3xl text-center"><h2 id="jpg-faq" className="text-3xl font-black tracking-[-0.03em] text-slate-950">Common Questions About Converting PDF to JPG</h2><p className="mt-3 text-base leading-7 text-slate-600">Direct answers about page output, image quality, downloads and browser processing.</p></div>
           <div className="mt-8 grid gap-5 md:grid-cols-2">{faqItems.map((item)=>(<div key={item.question} className="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 className="text-base font-black text-slate-950">{item.question}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{item.answer}</p></div>))}</div>
-        </section>
+        </section></CmsBody>
 
       </section>
     </main>

@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import {
   useEffect,
@@ -1478,19 +1480,19 @@ export default function RemoveBackgroundPage() {
           </div>
 
 
-          <h1 className="mt-5 text-4xl font-black tracking-[-0.035em] text-slate-950 md:text-6xl">
+          <h1 className="mt-5 text-4xl font-black tracking-[-0.035em] text-slate-950 md:text-6xl"><CmsText field="title">
 
             Remove Image Background Online
             <span className="block bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
               Free Full-Resolution Download
             </span>
 
-          </h1>
+          </CmsText></h1>
 
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg"><CmsText field="intro">
             Remove backgrounds from JPG, PNG and WebP images online for free with AI. Download a full-resolution transparent PNG with no login or sign-up required.
-          </p>
+          </CmsText></p>
 
         </div>
 
@@ -1987,7 +1989,7 @@ export default function RemoveBackgroundPage() {
         )}
 
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to remove an image background online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Upload a JPG, PNG or WebP image, let the AI separate the subject from the background, refine the result if needed, then download a transparent PNG.</p>
@@ -2022,7 +2024,7 @@ export default function RemoveBackgroundPage() {
         <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-violet-100 bg-violet-50/60 p-7 md:p-9">
           <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Remove backgrounds from JPG, PNG and WebP images</h2>
           <p className="mt-3 max-w-4xl text-base leading-7 text-slate-600">Toolijo accepts JPG, JPEG, PNG and WebP images and exports the finished cutout as a transparent PNG, ready for websites, product images and other design work.</p>
-        </section>
+        </section></CmsBody>
 
       </section>
 

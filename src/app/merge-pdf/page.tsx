@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useRef, useState } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -237,13 +239,13 @@ const reorderByDrag = (
             PDF Tool
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl"><CmsText field="title">
             Merge PDF Online - Combine PDF Files Free
-          </h1>
+          </CmsText></h1>
 
-          <p className="mt-4 text-lg text-slate-600">
+          <p className="mt-4 text-lg text-slate-600"><CmsText field="intro">
             Combine multiple PDF files into one document online for free. Arrange your files in the order you want and merge them directly in your browser.
-          </p>
+          </CmsText></p>
         </div>
 
         <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
@@ -611,7 +613,7 @@ const reorderByDrag = (
   )}
 </div>
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to merge PDF files online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Add two or more PDF files, arrange them in the order you want, merge them into one document, then download the finished PDF.</p>
@@ -641,7 +643,7 @@ const reorderByDrag = (
             <h2 className="text-2xl font-black tracking-[-0.02em] text-slate-950">Private browser-based processing</h2>
             <p className="mt-3 text-base leading-7 text-slate-600">Your PDF files are processed in your browser and do not need to be uploaded to a remote conversion server.</p>
           </div>
-        </section>
+        </section></CmsBody>
 
       </section>
 </main>

@@ -1,10 +1,12 @@
+import {loadPage,metadataFor} from "@/lib/toolijo-editorial/content";
+import { CmsProvider } from "@/lib/toolijo-editorial/Slots";
 import type { Metadata } from "next";
 import { toolSeo } from "@/data/toolSeo";
 import RelatedTools from "@/components/RelatedTools";
 
 const seo = toolSeo["/crop-image"];
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: seo.title,
   description: seo.description,
   alternates: {
@@ -23,11 +25,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CropImageLayout({ children }: { children: React.ReactNode }) {
+export default async function CropImageLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <CmsProvider data={(await loadPage("/crop-image"))?.editorial ?? null}>{children}</CmsProvider>
       <RelatedTools currentHref="/crop-image" />
     </>
   );
 }
+
+export async function generateMetadata():Promise<Metadata> { return metadataFor("/crop-image",originalMetadata); }
+
+export const revalidate = 60;

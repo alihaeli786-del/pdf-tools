@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -231,13 +233,13 @@ export default function ProtectPdfPage() {
             <LockKeyhole size={30} />
           </div>
 
-          <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+          <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl"><CmsText field="title">
             Protect PDF Online - Add Password to PDF Free
-          </h1>
+          </CmsText></h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg"><CmsText field="intro">
             Protect PDF files online for free. Add a password to your PDF and download a secured copy to help prevent unauthorized access.
-          </p>
+          </CmsText></p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-semibold text-slate-500">
             <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">
@@ -650,7 +652,7 @@ export default function ProtectPdfPage() {
           </p>
         </div>
 
-        <section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
+        <CmsBody><section className="mx-auto mt-16 max-w-6xl rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to password protect a PDF online</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Upload your PDF, create and confirm a password, protect the document, then download the secured PDF.</p>
@@ -669,7 +671,7 @@ export default function ProtectPdfPage() {
               <p className="mt-2 text-sm leading-6 text-slate-600">Protect the PDF and download the secured file for use in compatible PDF readers.</p>
             </div>
           </div>
-        </section>
+        </section></CmsBody>
 
       </section>
     </main>

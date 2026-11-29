@@ -1,4 +1,6 @@
 "use client";
+import { CmsText, CmsBody } from "@/lib/toolijo-editorial/Slots";
+
 
 import Link from "next/link";
 import NextImage from "next/image";
@@ -5675,13 +5677,13 @@ const shapeFillColor = hexToPdfRgb(shape.fillColor);
           <div className="w-full max-w-3xl text-center">
             <FileInput className="mx-auto text-blue-600" size={48} />
 
-            <h1 className="mt-5 text-4xl font-bold text-slate-950">
+            <h1 className="mt-5 text-4xl font-bold text-slate-950"><CmsText field="title">
               Edit PDF Online - Free PDF Editor
-            </h1>
+            </CmsText></h1>
 
-            <p className="mx-auto mt-4 max-w-xl text-slate-600">
+            <p className="mx-auto mt-4 max-w-xl text-slate-600"><CmsText field="intro">
               Upload a PDF to edit text, add images, signatures, forms and annotations online directly in your browser.
-            </p>
+            </CmsText></p>
 
             <div
               onDragOver={(event) => event.preventDefault()}
@@ -5719,7 +5721,7 @@ const shapeFillColor = hexToPdfRgb(shape.fillColor);
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-6xl px-6 pb-16 pt-4">
+        <CmsBody><section className="mx-auto w-full max-w-6xl px-6 pb-16 pt-4">
           <div className="rounded-[32px] border border-slate-200 bg-white px-6 py-10 shadow-sm md:px-10 md:py-12">
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="text-3xl font-black tracking-[-0.03em] text-slate-950 md:text-4xl">How to edit a PDF online</h2>
@@ -5795,7 +5797,7 @@ const shapeFillColor = hexToPdfRgb(shape.fillColor);
               </ul>
             </div>
           </div>
-        </section>
+        </section></CmsBody>
 
       </main>
     );
